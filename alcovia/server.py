@@ -40,12 +40,12 @@ def make_handler(store):
     return Handler
 
 
-def make_server(store, host="127.0.0.1", port=8000):
+def make_server(store, host="0.0.0.0", port=8000):
     return ThreadingHTTPServer((host, port), make_handler(store))
 
 
 def main():
     store = Store(ROOT / "data", ROOT / "actions_log.jsonl")
-    host, port = os.environ.get("HOST", "127.0.0.1"), int(os.environ.get("PORT", "8000"))
+    host, port = os.environ.get("HOST", "0.0.0.0"), int(os.environ.get("PORT", "8000"))
     print(f"Alcovia tools listening on http://{host}:{port}  (GET /tools, POST /tools/<name>, POST /reset)")
     make_server(store, host, port).serve_forever()
